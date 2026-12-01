@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的個人網頁</title>
+
+  <style>
+    /* CSS 變數（Variables）
+       - 這裡先把常用的顏色設定成名稱，之後直接用 var(--bg) 這種方式重複使用。
+       - 好處是：如果整體配色要修改，只要改一處即可，維護方便。
+       - 例如：--bg 代表背景色、--primary 代表主色、--text 代表文字顏色。
+    */
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --line: #e6ecf5;
+      --primary: #3d6ef5;
+      --primary-soft: #eaf0ff;
+      --text: #1f2937;
+      --muted: #667085;
+      --accent: #ff8d6d;
+    }
+
+    /* 全域樣式
+       - * 代表所有元素。
+       - box-sizing: border-box; 的意思是：元素的 width 和 height 會包含 padding 和 border，
+         不會再被額外擠壓，這樣版面比較容易控制。
+    */
+    * {
+      box-sizing: border-box;
+    }
+
+    /* body 是整個頁面的主體
+       - margin: 0; 讓瀏覽器預設的空白消失，避免頁面有上下左右的白邊。
+       - font-family 設定字體，像是 Arial、sans-serif。
+       - text-align: center; 讓文字與中間的內容整體置中。
+    */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      text-align: center;
+    }
+
+    /* 容器（container）
+       - 這是整個頁面主要內容區塊。
+       - max-width: 780px; 表示在大螢幕上最多寬度是 780px，不會太寬。
+       - margin: 80px auto; 讓內容區塊上下距離 80px，左右自動置中。
+       - border-radius: 20px; 讓四角圓滑，增加整體美感。
+       - box-shadow: 0 8px 24px ...; 加上一點陰影，讓卡片有層次感。
+    */
+    .container {
+      max-width: 780px;
+      margin: 80px auto;
+      padding: 40px 20px 50px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    /* 個人頭像樣式
+       - width、height 設定照片長寬。
+       - object-fit: cover; 表示圖片會保持比例並填滿容器，不會變形。
+       - border-radius: 50%; 讓它變成圓形頭像。
+       - border: 4px solid var(--primary-soft); 加上邊框與主色系的柔和藍色。
+    */
+    .profile-image {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      border: 4px solid var(--primary-soft);
+    }
+
+    /* 標題樣式
+       h1、h2 是文章標題元素，字體大小與邊距會依不同層級不同。
+       margin 代表外距；越大代表標題與周圍元素距離越大。
+    */
+    h1 {
+      margin: 0 0 10px;
+      font-size: 2.2rem;
+    }
+
+    h2 {
+      margin: 8px 0;
+      font-size: 1.2rem;
+      color: var(--muted);
+    }
+
+    /* 段落文字樣式
+       - line-height: 1.8; 讓文字行距更舒服，閱讀起來不擠。
+       - color: var(--muted); 讓內容區的文字偏灰，降低刺眼感。
+    */
+    p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 0;
+    }
+
+    /* 社群連結區塊
+       - .social-links 是外層容器，放置多個超連結。
+       - 其中 a（連結）會有一個符合設計的按鈕樣式。
+    */
+    .social-links {
+      margin-top: 30px;
+    }
+
+    .social-links a {
+      display: inline-block;
+      margin: 8px;
+      padding: 10px 20px;
+      color: white;
+      background: linear-gradient(135deg, #3d6ef5, #2f4db6);
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform 0.2s ease;
+    }
+
+    /* :hover 是滑鼠懸停時的狀態
+       - transform: translateY(-2px); 讓按鈕微微上移，產生互動感。
+       - opacity: 0.95; 改變透明度，讓效果更自然。
+    */
+    .social-links a:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    /* 履歷區塊
+       - 用 section 包住整個履歷內容，讓頁面邏輯更清楚。
+       - width: calc(100% + 40px); 讓元素比容器寬一點，形成延伸效果。
+       - margin-left: -20px; 為了抵銷 padding 造成的留白，讓版面對齊。
+    */
+    .resume-section {
+      width: calc(100% + 40px);
+      margin-top: 50px;
+      margin-left: -20px;
+      padding: 0 20px;
+      text-align: left;
+    }
+
+    /* 履歷標題樣式
+       - border-left 用來做左側色條，讓標題更有層次感。
+       - padding-left 讓文字和色條有間距，避免貼在一起。
+    */
+    .resume-title {
+      margin-bottom: 18px;
+      font-size: 1.6rem;
+      color: var(--text);
+      border-left: 5px solid var(--primary);
+      padding-left: 12px;
+    }
+
+    /* CSS Grid 排版
+       - display: grid; 把內容排成格狀。
+       - grid-template-columns: minmax(0, 1fr); 表示只有一欄，寬度會自動填滿。
+       - gap: 20px; 讓卡片之間有間距。
+    */
+    .resume-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .resume-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .resume-card h3 {
+      margin: 0 0 16px;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .resume-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .resume-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--line);
+      color: var(--text);
+    }
+
+    .resume-list li:last-child {
+      border-bottom: none;
+    }
+
+    .resume-list .label {
+      min-width: 82px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .resume-list .detail {
+      flex: 1;
+      color: var(--muted);
+      line-height: 1.6;
+      text-align: right;
+    }
+
+    /* 時間軸設計
+       - ::before 可以在元素前面插入一條垂直線，形成時間軸背景。
+       - position: relative; 讓子元素可以相對這個容器定位。
+       - padding-left: 18px; 讓內容往右偏移，留出時間軸空間。
+    */
+    .timeline {
+      position: relative;
+      padding-left: 18px;
+      margin-top: 8px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--line);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 18px;
+      padding-left: 20px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -3px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px rgba(255, 141, 109, 0.2);
+    }
+
+    .timeline-item .year {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .timeline-item h4 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 680px) {
+      .resume-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .resume-list li {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .resume-list .detail {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!--
+    這裡是頁面的主要內容區。
+    整體架構可以分成：
+    1. 容器（container）：包住整個內容區塊
+    2. 個人照片：顯示頭像
+    3. 名稱和介紹：標示個人資料
+    4. 社群連結：連到各個平台
+    5. 履歷區塊：展示個人學經歷
+
+    對初學者來說，先理解「HTML 結構」與「CSS 外觀」的分工很重要：
+    - HTML 主要負責內容與結構
+    - CSS 主要負責排版、顏色、位置和樣式
+  -->
+  <div class="container">
+
+    <!-- 個人照片
+       - img 是 HTML 圖片標籤。
+       - src 是圖片路徑/網址。
+       - alt 是圖片說明文字，當圖片失效時會顯示這段文字，也有助於無障礙閱讀。
+    -->
+    <img
+      class="profile-image"
+      src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80"
+      alt="我的照片"
+    >
+
+    <!-- 標題區
+       h1 是最重要的大標題，通常只放一次。
+       h2 是次標題，這裡用來放職稱與簡短介紹。
+    -->
+    <h1>黃淑容</h1>
+
+    <h2>數位內容與行動應用教師</h2>
+    <h2>專注於前端設計與數位教學</h2>
+
+    <!-- 個人介紹
+       p 是段落標籤，用來放文章或說明文字。
+       這裡是自我介紹，讓訪客知道這個個人網站的主人是誰，以及網站定位是什麼。
+    -->
+    <p>你好！我是 黃老師，歡迎來到我的個人網頁。喜歡設計、教學與與學生一起打造有創意的數位作品。</p>
+
+    <!-- 社群網站
+       div 是分隔容器，常用來包裝一組相關內容。
+       a 是超連結標籤，href 表示連結目標，target="_blank" 表示在新分頁開啟。
+       這裡讓使用者可點擊前往 Instagram、Facebook、GitHub。
+    -->
+    <div class="social-links">
+      <a href="https://www.instagram.com/" target="_blank">
+        Instagram
+      </a>
+
+      <a href="https://www.facebook.com/" target="_blank">
+        Facebook
+      </a>
+
+      <a href="https://github.com/" target="_blank">
+        GitHub
+      </a>
+    </div>
+
+    <!-- 履歷區塊
+       section 是語意標記，代表這是一個主題區塊，更適合做文章、履歷、服務內容等區域。
+       這裡的「個人履歷」是主體內容，幫訪客快速了解工作經歷。
+    -->
+    <section class="resume-section">
+      <h3 class="resume-title">個人履歷</h3>
+
+      <div class="resume-grid">
+        <!--
+          article 是內容獨立模組，常用於文章、新聞或一段完整內容。
+          這裡將履歷分成一個「時間軸版」卡片，讓內容更有層次感。
+        -->
+        <article class="resume-card">
+          <h3>時間軸版</h3>
+          <div class="timeline">
+            <!-- 時間軸中的每一個節點 -->
+            <div class="timeline-item">
+              <span class="year">2022</span>
+              <h4>大學畢業</h4>
+              <p>取得資訊管理學士學位，專注於數位內容與前端技術。</p>
+            </div>
+            <div class="timeline-item">
+              <span class="year">2023</span>
+              <h4>數位教學工作</h4>
+              <p>負責網頁設計與互動課程教學，協助學生完成專題作品。</p>
+            </div>
+            <div class="timeline-item">
+              <span class="year">2025</span>
+              <h4>專業發展</h4>
+              <p>持續學習 UI/UX、前端框架與行動應用設計相關技能。</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>
+
